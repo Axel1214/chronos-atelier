@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronos Atelier</title>
+    <link rel="stylesheet" href="src/assets/style/catalog-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+    <div class="navbar__container">
+        <!-- Logo -->
+        <a href="index.php" class="navbar__logo">
+            <img id="navbar-logo" src="src/assets/images/LOGONOBG.webp" alt="Logo of Chronos Atelier">
+        </a>
+
+        <!-- Navigation Links -->
+        <nav class="navbar__menu">
+            <ul class="navbar__list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="catalog.html">Catalog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+    </div>
+</header>
+
+    <section class="hero">
+    <div class="hero__overlay"></div> <!-- Overlay -->
+    <video autoplay muted loop class="hero__video">
+        <source src="src/assets/images/catalog-vid.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <div class="hero__content">
+        <h1>Explore our Collection</h1>
+        <p>Catalog</p>
+    </div>
+</section>
+
+
+    <section class="brand-scroller">
+        <h2 class="brand-scroller__title">Our Featured Brands</h2>
+        <div class="brand-scroller__container">
+            <div class="brand-scroller__track">
+                <img src="src/assets/images/rolex-logo.webp" alt="Brand 1">
+                <img src="src/assets/images/boss-logo.webp" alt="Brand 2">
+                <img src="src/assets/images/casio-logo.webp" alt="Brand 3">
+                <img src="src/assets/images/citizen-logo.webp" alt="Brand 4">
+                <img src="src/assets/images/fossil-logo.webp" alt="Brand 5">
+                <img src="src/assets/images/mk-logo.webp" alt="Brand 6">
+                <img src="src/assets/images/orient-logo.webp" alt="Brand 7">
+                <img src="src/assets/images/tissot-logo.webp" alt="Brand 8">
+                <img src="src/assets/images/rolex-logo.webp" alt="Brand 1">
+                <img src="src/assets/images/boss-logo.webp" alt="Brand 2">
+                <img src="src/assets/images/casio-logo.webp" alt="Brand 3">
+                <img src="src/assets/images/citizen-logo.webp" alt="Brand 4">
+                <img src="src/assets/images/fossil-logo.webp" alt="Brand 5">
+                <img src="src/assets/images/mk-logo.webp" alt="Brand 6">
+                <img src="src/assets/images/orient-logo.webp" alt="Brand 7">
+                <img src="src/assets/images/tissot-logo.webp" alt="Brand 8">
+                <img src="src/assets/images/rolex-logo.webp" alt="Brand 1">
+                <img src="src/assets/images/boss-logo.webp" alt="Brand 2">
+                <img src="src/assets/images/casio-logo.webp" alt="Brand 3">
+                <img src="src/assets/images/citizen-logo.webp" alt="Brand 4">
+                <img src="src/assets/images/fossil-logo.webp" alt="Brand 5">
+                <img src="src/assets/images/mk-logo.webp" alt="Brand 6">
+                <img src="src/assets/images/orient-logo.webp" alt="Brand 7">
+                <img src="src/assets/images/tissot-logo.webp" alt="Brand 8">
+            </div>
+        </div>
+    </section>
+
+    <section class="catalogue">
+        <h2 class="catalogue__title">Our Watch Collection</h2>
+        <div class="catalogue__search">
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search by name or brand...">
+            <i class="fas fa-search search-icon" onclick="filterWatches()"></i> <!-- Search icon -->
+            <i class="fas fa-times clear-icon" onclick="clearSearch()"></i> <!-- Clear icon -->
+        </div>
+        <div class="catalogue__grid" id="catalogueGrid">
+            <!-- JS will inject cards here -->
+        </div>
+
+        <script src="scripts/watches.js"></script>
+        <script>
+        const grid = document.getElementById("catalogueGrid");
+
+        function renderWatches(data) {
+            grid.innerHTML = "";
+            data.forEach(watch => {
+            const card = document.createElement("div");
+            card.classList.add("watch-card");
+            card.setAttribute("data-name", watch.name.toLowerCase());
+
+            card.innerHTML = `
+                <img src="${watch.image}" alt="${watch.name}">
+                <div class="watch-card__info">
+                <h3>${watch.name}</h3>
+                <p class="watch-card__brand">Brand: ${watch.brand}</p>
+                <p class="watch-card__price">₱${watch.price.toLocaleString()}</p>
+                <p class="watch-card__year">Year: ${watch.year}</p>
+                <button class="watch-card__btn" onclick="openModal(
+                    '${watch.name}',
+                    '${watch.image}',
+                    '${watch.price}',
+                    '${watch.description}',
+                    '${watch.brand}',
+                    '${watch.year}'
+                )">View Details</button>
+                </div>
+            `;
+            grid.appendChild(card);
+            });
+        }
+
+        // Initial render
+        renderWatches(watches);
+        </script>
+
+    </section>
+    
+    <div id="watchModal" class="modal">
+    <div class="modal__content">
+        <span class="modal__close" onclick="closeModal()">&times;</span>
+        <div class="modal__body">
+            <!-- Image Section -->
+            <div class="modal__image-container">
+                <img id="modalImage" src="" alt="Watch Image">
+            </div>
+            <!-- Details Section -->
+            <div class="modal__details">
+                <h2 id="modalTitle">Watch Title</h2>
+                <p id="modalBrand"></p>
+                <p id="modalYear"></p>
+                <p id="modalPrice"></p>
+                <p id="modalDescription"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="watch-of-the-year">
+    <div class="watch-of-the-year__content">
+        <img src="src/assets/images/watch-of-the-year.webp" alt="Watch of the Year" class="watch-of-the-year__image">
+        <div class="watch-of-the-year__text">
+            <h2 class="watch-of-the-year__title">Submariner</h2>
+            <p class="watch-of-the-year__subtitle">A watch for the dates to remember</p>
+            <p class="watch-of-the-year__subtitle">Watch of the Year</p>
+
+        </div>
+    </div>
+</section>
+
+    <script src="scripts/script.js"></script>
+    <footer class="footer">
+    <div class="footer-container">
+        <!-- Opening Sentence -->
+        <p class="footer-opening">"Timepieces that transcend time itself – because elegance is eternal."</p>
+
+        <!-- Footer Columns -->
+        <div class="footer-content">
+            <!-- Column 1: About -->
+            <div class="footer-column">
+                <h3>About Us</h3>
+                <p>Chronos Atelier is dedicated to curating the finest timepieces, blending precision with luxury.</p>
+                <a href="about.html">Learn More →</a>
+            </div>
+
+            <!-- Column 2: Quick Links -->
+            <div class="footer-column">  
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT US</a></li>
+                    <li><a href="catalog.html">CATALOG</a></li>
+                    <li><a href="contact.html">CONTACT</a></li>
+
+                </ul>
+            </div>
+
+            <!-- Column 3: Contact Info -->
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <p>Email: supportchronosatelier@gmail.com</p>
+                <p>Phone: +63 9543059646</p>
+                <p>Location: Holy Angel Avenue, Sto. Rosario, Angeles City, Pampanga 2009</p>
+                <div class="social-link">
+                    <a href="https://www.facebook.com/profile.php?id=61572737490815" target="_blank">
+                    <i class="fab fa-facebook-f"></i> Follow Us On Facebook</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+<script src=scripts/watches.js></script>
+<script src="scripts/modal.js"></script>
+<script src="scripts/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Chronos Atelier</title>
+    <link rel="stylesheet" href="src/assets/style/contact-styles.css?v=">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+    <div class="navbar__container">
+        <!-- Logo -->
+        <a href="index.php" class="navbar__logo">
+            <img id="navbar-logo" src="src/assets/images/LOGONOBG.webp" alt="Logo of Chronos Atelier">
+        </a>
+
+        <!-- Navigation Links -->
+        <nav class="navbar__menu">
+            <ul class="navbar__list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="catalog.html">Catalog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+    </div>
+</header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero__overlay"></div> 
+        <img src="src/assets/images/CONTACT-US-HERO.webp" alt="Hero Watch" class="hero__image">
+        <div class="hero__content">
+            <h1>Contact Us</h1>
+            <p class="header-subtext">Time is valuable, so is your experience.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-container">
+        <div class="contact-form">
+            <h2>Start your Timeless Journey</h2>
+            <form id="contactForm">
+                <div class="input-group">
+                    <label for="contact">Contact Number</label>
+                    <input type="tel" id="contact" name="contact" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="concern">Concern</label>
+                    <select id="concern" class="concern" name="concern" required>
+                        <option value="" disabled selected>Select a concern</option>
+                        <option value="Product Inquiry">Product Inquiry</option>
+                        <option value="Order Status">Order Status</option>
+                        <option value="Customization Request">Customization Request</option>
+                        <option value="Warranty & Repairs">Warranty & Repairs</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Send Message</button>
+
+                <!-- Success or Error Message Display -->
+                <p class="success-message" style="display:none;">Your message was sent successfully!</p>
+                <p class="error-message" style="display:none;">Something went wrong. Please try again.</p>
+
+            </form>
+        </div>
+
+        <!-- Google Maps -->
+        <div class="contact-map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.835434509349!2d144.95592831531682!3d-37.81720997975171!2m3!1f0!2f0!3f0!2m3!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad65d5dfb1d0f1d%3A0x5045675218cce6e2!2sLuxury%20Watch%20Store!5e0!3m2!1sen!2sus!4v1617325251269!5m2!1sen!2sus"
+                width="100%" height="550" style="border:0;" allowfullscreen="" loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("contactForm");
+        const successMessage = document.querySelector(".success-message");
+        const errorMessage = document.querySelector(".error-message");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault(); // stop default submission
+
+            // Simulate success
+            successMessage.style.display = "block";
+
+            setTimeout(() => {
+                successMessage.style.display = "none";
+            }, 5000);
+        });
+    });
+    </script>
+
+
+    <footer class="footer">
+    <div class="footer-container">
+        <!-- Opening Sentence -->
+        <p class="footer-opening">"Timepieces that transcend time itself – because elegance is eternal."</p>
+
+        <!-- Footer Columns -->
+        <div class="footer-content">
+            <!-- Column 1: About -->
+            <div class="footer-column">
+                <h3>About Us</h3>
+                <p>Chronos Atelier is dedicated to curating the finest timepieces, blending precision with luxury.</p>
+                <a href="about.html">Learn More →</a>
+            </div>
+
+            <!-- Column 2: Quick Links -->
+            <div class="footer-column">  
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT US</a></li>
+                    <li><a href="catalog.html">CATALOG</a></li>
+                    <li><a href="contact.html">CONTACT</a></li>
+
+                </ul>
+            </div>
+
+            <!-- Column 3: Contact Info -->
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <p>Email: supportchronosatelier@gmail.com</p>
+                <p>Phone: +63 9543059646</p>
+                <p>Location: Holy Angel Avenue, Sto. Rosario, Angeles City, Pampanga 2009</p>
+                <div class="social-link">
+                    <a href="https://www.facebook.com/profile.php?id=61572737490815" target="_blank">
+                    <i class="fab fa-facebook-f"></i> Follow Us On Facebook</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

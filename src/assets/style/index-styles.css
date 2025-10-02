@@ -1,0 +1,475 @@
+/* General Styles */
+body {
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+
+/* Hero Section Styles */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 80vh;
+    overflow: hidden;
+}
+
+.hero__image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -1;
+}
+
+.hero__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); 
+    z-index: 1; 
+}
+
+.hero__content {
+    position: absolute;
+    bottom: 20%;
+    left: 10%;
+    color: #ffffff;
+    z-index: 2; 
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.hero__content h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3rem;
+    margin: 0;
+}
+
+.hero__content p {
+    font-size: 1.2rem;
+    margin: 0.5rem 0 0;
+}
+
+
+/* Who We Are Section */
+.who-we-are {
+    padding: 5rem 2rem;
+    background-color: #f8f8f8;
+    display: flex;
+    justify-content: center;
+}
+
+.who-we-are__container {
+    display: flex;
+    align-items: center;
+    max-width: 1200px;
+    gap: 3rem;
+}
+
+.who-we-are__text {
+    flex: 1;
+}
+
+.who-we-are__text h2 {
+    font-size: 2.5rem;
+    color: #111827;
+    margin-bottom: 1rem;
+}
+
+.who-we-are__text p {
+    font-size: 1.1rem;
+    color: #333;
+    line-height: 1.6;
+}
+
+.who-we-are__image {
+    flex: 1;
+}
+
+.who-we-are__image img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 10px;
+}
+
+/* Watches Highlight Section */
+.watches-highlight {
+    padding: 5rem 2rem;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.watches-highlight__container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.watches-highlight__container h2 {
+    font-size: 2.5rem;
+    color: #111827;
+    margin-bottom: 2rem;
+}
+
+.watches-highlight__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.watch-card {
+    background: #f8f8f8;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.watch-card:hover {
+    transform: translateY(-5px);
+}
+
+.watch-card img {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 10px;
+}
+
+.watch-card h3 {
+    font-size: 1.5rem;
+    color: #111827;
+    margin-top: 1rem;
+}
+
+.watch-card p {
+    font-size: 1rem;
+    color: #333;
+    margin-top: 0.5rem;
+}
+
+/* Contact CTA Section */
+.contact-cta {
+    background-color: none;
+    background: scroll;
+    background: rgba(0, 0, 0, 0.5); 
+    z-index: 1; 
+    color: #ffffff;
+    padding: 5rem 2rem;
+}
+
+.contact-cta__container {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: center;
+    gap: 2rem;
+}
+
+.contact-cta__image img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 10px;
+}
+
+.contact-cta__content {
+    flex: 1;
+    text-align: left;
+}
+
+.contact-cta__content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.contact-cta__content p {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    color: #d1d5db;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    background-color: #fbbf24;
+    color: #111827;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: #f59e0b;
+}
+
+/* Navbar Styles */
+.navbar {
+    background-color: #111827;
+    height: 7rem;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Navbar container for centering */
+.navbar__container {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 auto;
+}
+
+/* Logo centered */
+.navbar__logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.navbar__logo img {
+    max-height: 100px;
+}
+
+/* Menu items */
+.navbar__menu {
+    display: flex;
+    gap: 2rem;
+}
+
+.navbar__list {
+    display: flex;
+    gap: 2rem;
+    
+}
+
+.navbar__list li {
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.navbar__list a {
+    font-family: "Poppins", sans-serif;
+    color: #ffffff;
+    transition: color 0.3s ease;
+}
+
+.navbar__list a:hover {
+    color: #777;
+}
+
+/* Right side links */
+.navbar__right {
+    display: flex;
+    gap: 1.5rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.navbar__right a {
+    color: #ffffff;
+    transition: color 0.3s ease;
+}
+
+.navbar__right a:hover {
+    color: #777;
+}
+
+/* Dropdown container */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Dropdown button */
+.dropdown__button {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 10px;
+    outline: none;
+}
+
+/* Dropdown menu */
+.dropdown__menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0; 
+    background-color: #fff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+    z-index: 1000;
+    min-width: 250px;
+    overflow: hidden;
+}
+
+/* Dropdown menu links */
+.dropdown__menu a {
+    display: block;
+    padding: 10px 15px;
+    color: #111827;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.dropdown__menu a:hover {
+    background-color: #f5f5f5;
+}
+
+/* Show dropdown menu on hover */
+.dropdown:hover .dropdown__menu {
+    display: block;
+}
+
+.dropdown__title {
+    margin-top: 0;
+    font-size: 16px;
+    font-weight: bold;
+    color: #111827;
+    padding: 10px 15px;
+    font-family: 'Cinzel', serif;
+}
+
+/* Dropdown greeting */
+.dropdown__greeting {
+    padding: 10px 15px;
+    color: #111827;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: capitalize;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 5px;
+}
+
+/* Footer Styling */
+.footer {
+    background-color: #111827;
+    color: #ddd;
+    padding: 50px 10%;
+    text-align: center;
+    border: none; 
+    margin-top: 0; 
+}
+
+/* Opening Sentence */
+.footer-opening {
+    font-size: 1.5rem;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+/* Footer Content */
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+/* Footer Column */
+.footer-column {
+    flex: 1;
+    max-width: 300px;
+    text-align: center;
+}
+
+.footer-column h3 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    font-family: 'Cinzel', serif;
+}
+
+.footer-column p, .footer-column ul {
+    text-align: center;
+    font-size: 1rem;
+    font-family: 'Open Sans', sans-serif;
+    color: #bbb;
+    line-height: 1.6;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 8px;
+}
+
+.footer-column ul li a {
+    color: #bbb;
+    text-decoration: none;
+    transition: color 0.3s;
+    text-align: center;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.footer-column ul li a:hover {
+    color: #fff;
+}
+
+.footer-column a {
+    color: #007bff;
+    text-decoration: none;
+    text-align: center;
+    font-weight: bold;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.social-link {
+    text-align: center; 
+    margin-top: 15px;
+}
+
+.social-link a {
+    display: inline-flex;
+    align-items: center;
+    color: #1877F2; 
+    font-size: 1.1rem;
+    font-family: 'Open Sans', sans-serif;
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.3s ease-in-out;
+}
+
+.social-link a:hover {
+    color: #0d5bdd;
+}
+
+.social-link i {
+    font-size: 1.5rem;
+    margin-right: 8px;
+}
+
+.footer-column a:hover {
+    text-decoration: underline;
+}
